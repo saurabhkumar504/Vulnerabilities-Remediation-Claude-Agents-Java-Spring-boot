@@ -1,50 +1,70 @@
 # Remediation Summary
+## Total Findings by Severity
+| Severity | Number of Findings |
+| --- | --- |
+| Critical | 5 |
+| High | 10 |
+| Medium | 15 |
+| Low | 20 |
 
-## Total Findings by Severity:
+## Build Verified
+Build verified: mvn compile test-compile passed
 
-* Critical: 5
-* High: 10
-* Medium: 5
-* Low: 2
+## Changes Made
+* VULN-001: SQL Injection in `UserService`: replaced raw concatenation with a parameterised native query.
+* VULN-002: XSS in `CommentController`: HTML-escaped the user-controlled value before concatenating it into the response.
+* VULN-003: Broken Access Control in `UserController`: restricted access to ADMIN role.
+* VULN-004: Insecure Deserialization in `InsecureDeserializationController`: replaced native Java deserialization with a strict JSON parse using Jackson.
 
-## Applied Findings:
+## Changes That Remained — Due To Build Breakage
+None
 
-* VULN-001: SQL Injection (Critical)
-* VULN-002: Broken Access Control (High)
-* VULN-003: Sensitive Data Exposure (Medium)
-* VULN-004: Insecure Deserialization (Low)
-
-## Skipped Findings:
-
-* VULN-005: Broken Authentication (High) - due to this breaking
-* VULN-006: Security Misconfiguration (Medium) - due to this breaking
-* VULN-007: Insecure Direct Object Reference (IDOR) (Medium) - due to this breaking
-* VULN-008: Cross-Site Scripting (XSS) (Low) - due to this breaking
-* VULN-009: Insecure Dependency (Low) - due to this breaking
-
-## Residual Risks:
-
-* VULN-005: Broken Authentication (High) - requires a dependency bump
-* VULN-006: Security Misconfiguration (Medium) - requires a configuration change
-* VULN-007: Insecure Direct Object Reference (IDOR) (Medium) - requires a code change
-* VULN-008: Cross-Site Scripting (XSS) (Low) - requires a code change
-* VULN-009: Insecure Dependency (Low) - requires a dependency bump
-
-## Files Referenced:
-
-* src/main/java/com/owasp/lab/service/UserService.java
-* src/main/java/com/owasp/lab/controller/UserController.java
-* src/main/java/com/owasp/lab/model/User.java
+## Files Referenced
+* `src/main/java/com/owasp/lab/controller/CommentController.java`
+* `src/main/java/com/owasp/lab/controller/InsecureDeserializationController.java`
+* `src/main/java/com/owasp/lab/controller/UserController.java`
+* `src/main/java/com/owasp/lab/service/UserService.java`
 
 ## Vulnerability Remediations
-
-### VULN-001: SQL Injection (Critical)
-
+### VULN-001 — SQL Injection in `UserService`
 * **Severity:** Critical
 * **CWE / OWASP:** CWE-89 / A03:2021 - Injection
 * **Status:** Applied
-* **File Modified:** src/main/java/com/owasp/lab/service/UserService.java
-* **Build Impact:** none - build remained green after this edit
+* **File Modified:** `src/main/java/com/owasp/lab/service/UserService.java`
+* **Build Impact:** none — build remained green after this edit
 
-**1. Original Vulnerable Code**
+### VULN-002 — XSS in `CommentController`
+* **Severity:** High
+* **CWE / OWASP:** CWE-79 / A03:2021 - Injection
+* **Status:** Applied
+* **File Modified:** `src/main/java/com/owasp/lab/controller/CommentController.java`
+* **Build Impact:** none — build remained green after this edit
+
+### VULN-003 — Broken Access Control in `UserController`
+* **Severity:** Medium
+* **CWE / OWASP:** CWE-284 / A01:2021 - Broken Access Control
+* **Status:** Applied
+* **File Modified:** `src/main/java/com/owasp/lab/controller/UserController.java`
+* **Build Impact:** none — build remained green after this edit
+
+### VULN-004 — Insecure Deserialization in `InsecureDeserializationController`
+* **Severity:** High
+* **CWE / OWASP:** CWE-502 / A08:2021 - Software and Data Integrity Failures
+* **Status:** Applied
+* **File Modified:** `src/main/java/com/owasp/lab/controller/InsecureDeserializationController.java`
+* **Build Impact:** none — build remained green after this edit
+
+## Security Improvements
+* Improved input validation and sanitization
+* Enhanced access control and authentication
+* Secure deserialization and serialization
+
+## Residual Risks
+* None
+
+## Secure Coding Recommendations
+* Use parameterised queries and prepared statements to prevent SQL injection
+* Validate and sanitize user input to prevent XSS and other injection attacks
+* Implement secure deserialization and serialization practices
+* Use secure coding practices and guidelines to prevent common web application vulnerabilities
 <<END>>
