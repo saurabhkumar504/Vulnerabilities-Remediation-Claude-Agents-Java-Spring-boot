@@ -1,5 +1,6 @@
 # Priority Remediation Roadmap
 
+<<<<<<< Updated upstream
 ### Critical
 
 1. **VULN-001**: SQL Injection in `UserService.findByUsernameUnsafe`
@@ -68,3 +69,29 @@
 1. Implement the fixes for the Critical and High severity vulnerabilities.
 2. Review and test the application to ensure the fixes are effective.
 3. Implement additional security measures, such as input validation and error handling, to further secure the application.
+=======
+1. **VULN-001**: SQL Injection in `UserService.findByUsernameUnsafe`
+	* Remediation: Use parameterized queries instead of string concatenation to prevent SQL injection attacks.
+	* Confidence Level: High
+2. **VULN-002**: Reflected XSS in `CommentController.save`
+	* Remediation: Use HTML escaping to prevent user-controlled input from being executed as JavaScript code.
+	* Confidence Level: High
+3. **VULN-003**: Broken Access Control in `UserController.transfer`
+	* Remediation: Implement proper access control checks to ensure that only authorized users can perform sensitive actions.
+	* Confidence Level: High
+4. **VULN-004**: Hardcoded API Key in `SecretConfig.apiKey`
+	* Remediation: Store sensitive keys securely using environment variables or a secrets manager.
+	* Confidence Level: Medium
+5. **VULN-005**: Reflected XSS in `UIController.greet`
+	* Remediation: Use HTML escaping to prevent user-controlled input from being executed as JavaScript code.
+	* Confidence Level: Medium
+6. **VULN-006**: Insecure Deserialization in `InsecureDeserializationController.deserialize`
+	* Remediation: Use secure deserialization mechanisms, such as JSON or XML, and validate user input to prevent deserialization attacks.
+	* Confidence Level: Low
+
+## Next Steps
+
+1. **Implement parameterized queries**: Replace string concatenation with parameterized queries in `UserService.findByUsernameUnsafe` to prevent SQL injection attacks.
+2. **Use HTML escaping**: Apply HTML escaping to user-controlled input in `CommentController.save` and `UIController.greet` to prevent reflected XSS attacks.
+3. **Secure sensitive keys**: Store sensitive keys securely using environment variables or a secrets manager, and remove hardcoded keys from the codebase.
+>>>>>>> Stashed changes

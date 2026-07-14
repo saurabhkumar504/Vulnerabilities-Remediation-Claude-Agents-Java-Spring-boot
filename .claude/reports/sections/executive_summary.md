@@ -18,7 +18,11 @@ The assessment applied the following check categories:
 - Dependency Risks (Review `pom.xml`, Flag known-vulnerable library versions, Flag unmaintained dependencies)
 
 ## Risk Posture
+<<<<<<< Updated upstream
 The OWASP Top 10 (2021) Vulnerability Lab is intentionally insecure and should not be deployed to any public server. The assessment identified multiple critical, high, medium, and low-severity findings, indicating a high risk posture. The lab's design and implementation prioritize educational value over security, making it unsuitable for production use.
+=======
+The OWASP Top 10 (2021) Vulnerability Lab is intentionally insecure and should not be deployed to any public server. The assessment identified several critical, high, medium, and low-severity findings, indicating a high risk posture. The findings suggest that the application is vulnerable to various types of attacks, including injection, cross-site scripting, and authentication/authorization bypasses.
+>>>>>>> Stashed changes
 
 ## Finding Counts by Severity
 - Critical: 1

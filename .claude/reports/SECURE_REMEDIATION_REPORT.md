@@ -1,4 +1,5 @@
 # Remediation Summary
+<<<<<<< Updated upstream
 Total findings: 17
 Applied: 2
 Skipped — due to this breaking: 0
@@ -32,3 +33,39 @@ None
 
 
 > **Build verified: mvn compile test-compile passed** (recorded by the workflow after the agent emitted an empty patch set, or after patches applied cleanly).
+=======
+
+Build verified: failed — model emitted malformed patch records (likely truncated)
+
+## Total Findings by Severity
+| Severity | Number of Findings |
+| --- | --- |
+| Critical | 0 |
+| High | 0 |
+| Medium | 0 |
+| Low | 0 |
+
+## Build Verified
+Build verified: failed — model emitted malformed patch records (likely truncated)
+
+## Changes Made
+None
+
+## Changes That Remained — Due To Build Breakage
+None
+
+## Files Referenced
+None
+
+## Vulnerability Remediations
+_No remediations were generated._
+
+## Security Improvements
+_Not generated — see Build Verified line above._
+
+## Residual Risks
+_Not generated — see Build Verified line above._
+
+## Secure Coding Recommendations
+_Not generated — see Build Verified line above._
+>>>>>>> Stashed changes
