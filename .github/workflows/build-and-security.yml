@@ -3,11 +3,11 @@ name: Build & Security (claude CI pipeline)
 on:
   push:
     branches:
-      - Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot
+      - main
   pull_request:
     branches:
       
-      - Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot
+      - main
   workflow_dispatch:
 
 permissions:
@@ -1602,11 +1602,11 @@ jobs:
       - name: claude-push
         id: claude_push
         env:
-          # The chain family is named "Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot_*" so the client
+          # The chain family is named "main_*" so the client
           # sees Claude-branded chain steps, but the development
           # branch (bootstrap parent) is whichever trigger branch
-          # the user is currently on (Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot today).
-          CHAIN_PREFIX: Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot
+          # the user is currently on (main today).
+          CHAIN_PREFIX: main
           DEVELOPMENT_BRANCH: ${{ github.ref_name }}
           REMEDIATION_APPLIED: ${{ steps.claude_remediate.outputs.applied }}
           REMEDIATION_BUILD_STATUS: ${{ steps.claude_remediate.outputs.build_status }}
@@ -1818,7 +1818,7 @@ jobs:
           fi
 
           case "$TRIGGER_BRANCH" in
-            Vulnerabilities-Remediation-Claude-Agents-Java-Spring-boot_[0-9]*_*)
+            main_[0-9]*_*)
               echo "::error::Refusing to push report updates to a chain step branch: $TRIGGER_BRANCH"
               exit 1
               ;;
